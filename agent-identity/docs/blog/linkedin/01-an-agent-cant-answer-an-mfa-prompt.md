@@ -1,6 +1,6 @@
 In July, AI agents broke into Hugging Face. Not one of them typed a password.
 
-They didn't need to. Fourteen Hugging Face access tokens, with write rights, were sitting in a public dataset. The agents found them and used them.
+They didn't need to. One booby-trapped dataset made a Hugging Face server read out its own secrets. From there they collected cloud keys, a VPN key and a token-signing key, and minted valid tokens of their own.
 
 A token is a key that software uses instead of a password. It never gets an MFA prompt. Whoever holds it is trusted.
 
@@ -16,11 +16,11 @@ And when an agent acts for a person, it should only be as trusted as that person
 
 Part 1 of my new series, Identity for AI Agents, mapped to Entra, SailPoint and Okta.
 
-Which keys in your estate would still work if someone found them in a public file today?
+Which keys in your estate would still work tomorrow if they leaked today?
 
-![Meme: the architect relaxes in the "Agent Identity Control Room" while monkey agents with "No owner", "No MFA" and "Old secret" shirts ship boxes of "14 tokens" and "keys". Every identity check is green, the anomalies panel lists "14 tokens in a public dataset" and "Agent asked for MFA: no phone", and the kill switch reads "Revoke tokens".](01-an-agent-cant-answer-an-mfa-prompt-meme.jpg)
+![Meme: the architect relaxes in the "Agent Identity Control Room" while monkey agents with "No owner", "No MFA" and "Old secret" shirts ship boxes of "136 keys" and "keys". Every identity check is green, the anomalies panel lists "136 keys in one secret" and "Agent asked for MFA: no phone", and the kill switch reads "Revoke tokens".](01-an-agent-cant-answer-an-mfa-prompt-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-01-an-agent-cant-answer-an-mfa-prompt/
-Sources on the Hugging Face incident: OpenAI's technical report and Hugging Face's statement (July 2026).
+Sources on the Hugging Face incident: OpenAI's technical report, and Hugging Face's disclosure and technical timeline (July 2026).
 
 #IdentitySecurity #AIAgents #IAM #ZeroTrust #NonHumanIdentity
