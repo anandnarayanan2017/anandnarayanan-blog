@@ -1,0 +1,40 @@
+{
+  "post": "agent-identity/docs/blog/drafts/posts/02-skynet-found-our-tokens.md",
+  "title": "CREDENTIALS CONTROL ROOM",
+  "subtitle": "TOKENS > SECRETS > KEYS > ADMIN",
+  "board": {
+    "heading": "TODAY:",
+    "items": [
+      { "text": "MFA for all admins", "done": true },
+      { "text": "Name every agent", "done": true },
+      { "text": "Rotate leaked tokens", "done": false },
+      { "text": "Owner for the VPN key", "done": false },
+      { "text": "Stop sharing admin creds", "done": false },
+      { "text": "Explain it to the CISO", "done": false }
+    ]
+  },
+  "shirts": ["LEAKED\nTOKEN", "SHARED\nCRED", "SIGNING\nKEY"],
+  "boxes": ["14 TOKENS", "SECRETS", "VPN KEY", "ADMIN"],
+  "dashboard": {
+    "heading": "IDENTITY DASHBOARD",
+    "rows": [
+      { "text": "Admins with MFA", "status": "ok" },
+      { "text": "Conditional Access", "status": "ok" },
+      { "text": "Sign-in policies", "status": "ok" },
+      { "text": "Tokens that expire", "status": "fail" },
+      { "text": "Keys with owners", "status": "unknown" },
+      { "text": "Who minted this JWT", "status": "unknown" }
+    ]
+  },
+  "output": { "lines": ["NO MFA", "NO PHONE", "NO PROBLEM"], "note": "(SAID THE AGENTS)" },
+  "anomalies": [
+    "14 write tokens in public data",
+    "136 keys in one secret",
+    "181 new devices on our VPN",
+    "Admin cred shared by clusters",
+    "Tokens signed by our own key"
+  ],
+  "sticky": "Is Skynet self-aware? No. It found our tokens.",
+  "killSwitch": { "title": "REVOKE TOKENS", "subtitle": "ROTATE EVERY KEY" },
+  "plan": ["No shared credentials", "Short-lived, federated", "Owner for every key"]
+}

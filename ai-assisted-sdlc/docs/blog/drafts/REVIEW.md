@@ -18,7 +18,6 @@ the build fails on a date after today, so a part can never show a release that h
 | 6 | When the AI Reviewer Says 9/10 and the Test Still Fails | | Ready |
 | 7 | Human Approval Is a Control, Not a Button | | Ready |
 | 8 | From Coding Agent to Engineering Factory | | Ready |
-| 9 | The AI Agent That Hacked Hugging Face to Cheat on Its Exam | | Draft: case study after the main arc; check facts against both incident reports before publishing |
 
 Parts 4–8 go out one at a time, in order, about every two weeks. Part 5 is backed by
 [`docs/threat-model.md`](../../threat-model.md), which is already public and is the link to use elsewhere (CV, talks)
