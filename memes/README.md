@@ -44,3 +44,4 @@ Labels are inserted as plain text, never HTML.
 | Post | Labels | Image |
 |---|---|---|
 | Identity for AI Agents Part 1 | [`identity-01.json`](identity-01.json) | [`01-an-agent-cant-answer-an-mfa-prompt-meme.jpg`](../agent-identity/docs/blog/linkedin/01-an-agent-cant-answer-an-mfa-prompt-meme.jpg) |
+| AI-assisted SDLC Part 9 (draft) | [`sdlc-09.json`](sdlc-09.json) | [`09-the-agent-that-cheated-on-its-exam-meme.jpg`](../ai-assisted-sdlc/docs/blog/drafts/linkedin/09-the-agent-that-cheated-on-its-exam-meme.jpg) |

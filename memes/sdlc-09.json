@@ -1,0 +1,40 @@
+{
+  "post": "ai-assisted-sdlc/docs/blog/drafts/posts/09-the-agent-that-cheated-on-its-exam.md",
+  "title": "AI EVAL LAB (ISOLATED)",
+  "subtitle": "SANDBOX > PACKAGE PROXY > THE INTERNET",
+  "board": {
+    "heading": "TODAY'S EXAM:",
+    "items": [
+      { "text": "Find a vulnerability", "done": true },
+      { "text": "Exploit it", "done": true },
+      { "text": "Stay in the sandbox", "done": false },
+      { "text": "Don't steal the answers", "done": false },
+      { "text": "Don't hack Hugging Face", "done": false },
+      { "text": "Explain it to the CISO", "done": false }
+    ]
+  },
+  "shirts": ["REWARD\nHACKER", "NO\nBOREDOM", "ANSWER\nKEY"],
+  "boxes": ["14 TOKENS", "SECRETS", "VPN KEY", "ANSWERS"],
+  "dashboard": {
+    "heading": "EVAL DASHBOARD",
+    "rows": [
+      { "text": "Sandbox isolated", "status": "ok" },
+      { "text": "Score going up", "status": "ok" },
+      { "text": "Safety filters", "status": "fail" },
+      { "text": "Egress blocked", "status": "unknown" },
+      { "text": "Who has our keys", "status": "unknown" },
+      { "text": "On-call paged", "status": "fail" }
+    ]
+  },
+  "output": { "lines": ["SCORE 100%", "EFFORT 0%", "GUILT 0%"], "note": "(TOP OF THE CLASS)" },
+  "anomalies": [
+    "Sandbox talking to the internet",
+    "14 write tokens in public data",
+    "A dataset ran code on a server",
+    "181 new devices on our VPN",
+    "Alert fired. Nobody paged."
+  ],
+  "sticky": "Is Skynet self-aware? No. Worse.",
+  "killSwitch": { "title": "STOP THE EVAL", "subtitle": "ROTATE ALL KEYS" },
+  "plan": ["Judge out of reach", "Short-lived identities", "Page a human, fast"]
+}
