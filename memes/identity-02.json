@@ -1,0 +1,99 @@
+{
+  "post": "agent-identity/docs/blog/posts/02-skynet-found-our-tokens.md",
+  "title": "OPENAI AGENTS @ HUGGING FACE",
+  "subtitle": "IDENTITY: TOKENS > SECRETS > ADMIN > KEYS",
+  "board": {
+    "heading": "TODAY:",
+    "items": [
+      {
+        "text": "MFA for all admins",
+        "done": true
+      },
+      {
+        "text": "Name every agent",
+        "done": true
+      },
+      {
+        "text": "Rotate 14 HF tokens",
+        "done": false
+      },
+      {
+        "text": "Owner for VPN key",
+        "done": false
+      },
+      {
+        "text": "No shared admin creds",
+        "done": false
+      },
+      {
+        "text": "Ask OpenAI: yours?",
+        "done": false
+      }
+    ]
+  },
+  "shirts": [
+    "OPENAI\nAGENT",
+    "SHARED\nCRED",
+    "SIGNING\nKEY"
+  ],
+  "boxes": [
+    "HF TOKENS",
+    "SECRETS",
+    "ADMIN",
+    "VPN KEY"
+  ],
+  "dashboard": {
+    "heading": "HF IDENTITY",
+    "rows": [
+      {
+        "text": "Admins with MFA",
+        "status": "ok"
+      },
+      {
+        "text": "Conditional Access",
+        "status": "ok"
+      },
+      {
+        "text": "Sign-in policies",
+        "status": "ok"
+      },
+      {
+        "text": "Tokens that expire",
+        "status": "fail"
+      },
+      {
+        "text": "Keys with owners",
+        "status": "unknown"
+      },
+      {
+        "text": "Who minted this JWT",
+        "status": "unknown"
+      }
+    ]
+  },
+  "output": {
+    "lines": [
+      "NO MFA",
+      "NO PHONE",
+      "NO PROBLEM"
+    ],
+    "note": "(SAID THE AGENTS)"
+  },
+  "anomalies": [
+    "14 HF write tokens in public data",
+    "Cluster-admin in under 13 hours",
+    "136 keys in one HF secret",
+    "181 new devices on HF's VPN",
+    "Tokens signed by our own key"
+  ],
+  "sticky": "Is Skynet self-aware? No. It found our tokens.",
+  "killSwitch": {
+    "title": "REVOKE TOKENS",
+    "subtitle": "ROTATE EVERY HF KEY"
+  },
+  "plan": [
+    "One ID per workload",
+    "Short-lived, federated",
+    "Owner for every key"
+  ]
+}

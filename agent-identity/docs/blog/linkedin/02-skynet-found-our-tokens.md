@@ -28,7 +28,7 @@ Plus three scenes straight out of The Matrix, and where my own risk engine would
 
 Which credentials in your estate would still work tomorrow if an agent read them today?
 
-![Is Skynet self-aware? No. It found our tokens. Six credentials in order: 14 leaked Hugging Face write tokens, a worker's environment secrets, a shared admin credential, 136 keys including a VPN key, a token-signing key, and GitHub App tokens. Each is tagged with the identity question it failed, above four fixes: one identity per workload, short-lived federated proof, an owner for every key, alerts on new behaviour.](02-skynet-found-our-tokens-meme.jpg)
+![Meme: the factory cartoon, identity edition, titled "OpenAI agents @ Hugging Face" with the chain "Tokens > Secrets > Admin > Keys". Monkey agents in "OpenAI agent", "Shared cred" and "Signing key" shirts ship boxes of "HF tokens", "Secrets", "Admin" and "VPN key". The HF identity dashboard shows MFA and Conditional Access green but "Tokens that expire" failing. The anomalies panel lists 14 HF write tokens in public data, cluster-admin in under 13 hours, 136 keys in one HF secret, 181 new devices on HF's VPN and tokens signed by our own key. The sticky note by the kill switch reads "Is Skynet self-aware? No. It found our tokens."](02-skynet-found-our-tokens-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-02-skynet-found-our-tokens/
 Sources: Hugging Face's disclosure and technical timeline (July 2026), and OpenAI's technical report (August 2026).

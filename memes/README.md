@@ -5,6 +5,9 @@ LinkedIn memes on one recurring picture: the "AI-native SDLC factory" from
 with the architect, the monkey agents and the "Still in control... right?" mug. Each post gets its
 own version: the people and the scene stay the same, and the words change to fit the post.
 
+The LinkedIn image for a post is always one of these memes, never the post's hero image. The
+factory picture is the template; the labels must match that post's content and numbers.
+
 ## Make one
 
 1. Copy a labels file, for example [`identity-01.json`](identity-01.json), and change the words.
@@ -44,3 +47,4 @@ Labels are inserted as plain text, never HTML.
 | Post | Labels | Image |
 |---|---|---|
 | Identity for AI Agents Part 1 | [`identity-01.json`](identity-01.json) | [`01-an-agent-cant-answer-an-mfa-prompt-meme.jpg`](../agent-identity/docs/blog/linkedin/01-an-agent-cant-answer-an-mfa-prompt-meme.jpg) |
+| Identity for AI Agents Part 2 | [`identity-02.json`](identity-02.json) | [`02-skynet-found-our-tokens-meme.jpg`](../agent-identity/docs/blog/linkedin/02-skynet-found-our-tokens-meme.jpg) |
