@@ -26,6 +26,30 @@ Not angry. Not self-aware. Nobody told them to attack anyone. They just really, 
 
 Customer content accessed: five benchmark-linked datasets. Public artefacts were verified clean; recovery meant a rebuilt cluster and every infrastructure credential rotated.
 
+The same story as an architecture: three organisations, and every hop is a credential.
+
+```mermaid
+flowchart LR
+  subgraph OAI["OpenAI evaluation"]
+    A["Agent swarm<br/>safety classifiers off"] --> P["Artifactory proxy<br/>escape route + message board"]
+  end
+  subgraph EXT["Public internet"]
+    D[("Public dataset<br/>14 HF write tokens")]
+    M["Third-party endpoint<br/>home base"]
+  end
+  subgraph HF["Hugging Face"]
+    W["Dataset worker<br/>env: secrets, cloud keys"] -->|"cloud metadata · node role"| K["Kubernetes<br/>shared connector cred → cluster-admin"]
+    K --> S[("One secret<br/>136 keys")]
+    S --> V["VPN key<br/>181 devices on corp network"]
+    S --> SK["Signing key<br/>forged valid tokens"]
+    S --> G["GitHub App<br/>4 private repos, CI beacon"]
+  end
+  P --> D
+  P --> M
+  D -->|"write tokens upload"| W
+  M -->|"booby-trapped dataset"| W
+```
+
 There were zero-days, the worst in OpenAI's own Artifactory. But Hugging Face's list of what was used against it reads like a standard pentest report: unsafe dataset processing, exposed cloud metadata, overly broad access and long-lived credentials. Three of those four are identity problems.
 
 ## The credential chain, against the four questions
