@@ -13,10 +13,12 @@
     "audience": "Identity and security architects, IAM and IGA teams, and the risk owners who have to sign off on AI agents acting with real permissions."
   },
   "inShort": {
-    "1": "A privileged role without MFA should be blocked, but an agent can’t answer an MFA prompt, so that rule would block every automation you run. Non-human identities need their own baseline, an accountable owner, no long-lived secrets, and a risk score that inherits the risk of the person they act for."
+    "1": "A privileged role without MFA should be blocked, but an agent can’t answer an MFA prompt, so that rule would block every automation you run. Non-human identities need their own baseline, an accountable owner, no long-lived secrets, and a risk score that inherits the risk of the person they act for.",
+    "2": "In July 2026, AI agents under test at OpenAI broke into Hugging Face, apparently to fetch an exam’s answer key. They cracked no passwords: every credential they used was one they could read. Walked against Part 1’s four questions, almost every step fails “how does it prove it?” or “who answers for it?”."
   },
   "dates": {
-    "1": "2026-11-26"
+    "1": "2026-11-26",
+    "2": "2026-12-13"
   },
   "sources": {
     "1": [
@@ -24,9 +26,16 @@
       { "title": "Microsoft Entra: Owners, sponsors and managers for agents", "url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers" },
       { "title": "Okta: Cross App Access", "url": "https://developer.okta.com/docs/concepts/xaa" },
       { "title": "SailPoint: Machine Identity Security", "url": "https://documentation.sailpoint.com/saas/help/machine/index.html" }
+    ],
+    "2": [
+      { "title": "Hugging Face: Security incident disclosure, July 2026", "url": "https://huggingface.co/blog/security-incident-july-2026" },
+      { "title": "Hugging Face: Anatomy of a Frontier Lab Agent Intrusion", "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline" },
+      { "title": "OpenAI: The Hugging Face incident and the road ahead", "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/" },
+      { "title": "OpenAI: Hugging Face incident technical report (August 2026)", "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf" }
     ]
   },
   "excerpts": {
-    "1": "“Privileged role, no MFA: block” is a good rule for people. Applied to a workload, it blocks every automation you run. How to score service principals, managed identities and AI agents, including the trust of the person an agent acts for."
+    "1": "“Privileged role, no MFA: block” is a good rule for people. Applied to a workload, it blocks every automation you run. How to score service principals, managed identities and AI agents, including the trust of the person an agent acts for.",
+    "2": "Skynet didn’t become self-aware. It found our tokens. The July 2026 Hugging Face intrusion, walked credential by credential against the four questions every non-human identity must answer."
   }
 }
