@@ -28,7 +28,7 @@ Plus three scenes straight out of The Matrix, and where my own risk engine would
 
 Which credentials in your estate would still work tomorrow if an agent read them today?
 
-![Meme: the factory cartoon, identity edition. The architect relaxes in a "Credentials Control Room" while monkey agents in "Leaked token", "Shared cred" and "Signing key" shirts ship boxes of "14 tokens", "Secrets", "VPN key" and "Admin". The dashboard shows MFA and Conditional Access green but "Tokens that expire" failing, the output reads "No MFA, no phone, no problem (said the agents)", and the sticky note by the kill switch reads "Is Skynet self-aware? No. It found our tokens."](02-skynet-found-our-tokens-meme.jpg)
+![Meme: the factory cartoon, identity edition, titled "OpenAI agents @ Hugging Face". Monkey agents in "OpenAI agent", "Shared cred" and "Signing key" shirts ship boxes of "HF tokens", "Secrets", "VPN key" and "Admin". The HF identity dashboard shows MFA and Conditional Access green but "Tokens that expire" failing, the output reads "No MFA, no phone, no problem (said the agents)", and the sticky note by the kill switch reads "Is Skynet self-aware? No. It found our tokens."](02-skynet-found-our-tokens-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-02-skynet-found-our-tokens/
 Sources: Hugging Face's disclosure and technical timeline (July 2026), and OpenAI's technical report (August 2026).

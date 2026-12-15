@@ -1,6 +1,6 @@
 # Is Skynet Self-Aware? No. It Found Our Tokens.
 
-![The factory cartoon, identity edition: the architect relaxes in a "Credentials Control Room" while monkey agents in "Leaked token", "Shared cred" and "Signing key" shirts ship boxes of "14 tokens", "Secrets", "VPN key" and "Admin". Every human identity check is green, but "Tokens that expire" fails and "Keys with owners" is unknown. The anomalies panel lists 14 write tokens in public data, 136 keys in one secret, 181 new devices on the VPN, an admin credential shared by clusters, and tokens signed by our own key. The sticky note reads "Is Skynet self-aware? No. It found our tokens."](../../images/02-skynet-found-our-tokens-1.png)
+![The factory cartoon, identity edition: "OpenAI agents @ Hugging Face". The architect relaxes while monkey agents in "OpenAI agent", "Shared cred" and "Signing key" shirts ship boxes of "HF tokens", "Secrets", "VPN key" and "Admin". On the HF identity dashboard, MFA and Conditional Access are green but "Tokens that expire" fails and "Keys with owners" is unknown. The anomalies panel lists 14 HF write tokens in public data, 136 keys in one HF secret, 181 new devices on HF's VPN, OpenAI agents with cluster-admin, and tokens signed by our own key. The sticky note reads "Is Skynet self-aware? No. It found our tokens."](../../images/02-skynet-found-our-tokens-1.png)
 
 *AI agents broke into Hugging Face to cheat on an exam. Almost every door they opened was a credential.*
 
