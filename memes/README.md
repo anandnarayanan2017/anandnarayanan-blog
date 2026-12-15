@@ -6,22 +6,8 @@ with the architect, the monkey agents and the "Still in control... right?" mug.
 
 **Don't use the factory picture for any new post.** It belongs to AI-assisted SDLC Part 1 and
 must not appear in any other blog or series. A new post's LinkedIn image is its own picture,
-made to match that post, and is never the post's hero image. The tool and the labels below are
-kept only for the version that already exists.
-
-## Re-render the existing version
-
-1. Edit the words in its labels file, [`identity-01.json`](identity-01.json).
-2. Render it next to the post's LinkedIn draft:
-
-   ```bash
-   node memes/render.mjs memes/identity-01.json agent-identity/docs/blog/linkedin/01-an-agent-cant-answer-an-mfa-prompt-meme.jpg
-   ```
-
-3. Open the image and check every label fits its panel. Shorten any that spill over.
-
-`render.mjs` needs Playwright with Chromium. It isn't a site dependency, so it isn't in
-`package.json`.
+made to match that post, and is never the post's hero image. No other post uses it now; the tool is kept
+only as a record of how the old versions were made.
 
 ## Labels
 
@@ -42,9 +28,3 @@ Every key is optional. Leave one out and that part of the picture keeps its orig
 | `base` | A different picture of the same size, relative to the repo root | 1222 × 1287 pixels |
 
 Labels are inserted as plain text, never HTML.
-
-## Rendered so far
-
-| Post | Labels | Image |
-|---|---|---|
-| Identity for AI Agents Part 1 | [`identity-01.json`](identity-01.json) | [`01-an-agent-cant-answer-an-mfa-prompt-meme.jpg`](../agent-identity/docs/blog/linkedin/01-an-agent-cant-answer-an-mfa-prompt-meme.jpg) |

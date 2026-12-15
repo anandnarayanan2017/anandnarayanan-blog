@@ -18,7 +18,7 @@ Part 1 of my new series, Identity for AI Agents, mapped to Entra, SailPoint and 
 
 Which keys in your estate would still work if someone found them in a public file today?
 
-![Meme: the architect relaxes in the "Agent Identity Control Room" while monkey agents with "No owner", "No MFA" and "Old secret" shirts ship boxes of "14 tokens" and "keys". Every identity check is green, the anomalies panel lists "14 tokens in a public dataset" and "Agent asked for MFA: no phone", and the kill switch reads "Revoke tokens".](01-an-agent-cant-answer-an-mfa-prompt-meme.jpg)
+![Meme: "An agent can't answer an MFA prompt. Nor should it." An Authenticator prompt asks "Approve sign-in? Enter 42". The agent replies "What phone?", "I don't have a face either." and "Never mind. I found 14 tokens." Your strongest rule, "Privileged access needs MFA", protects people typing passwords and holding phones, and ignores a token a machine presents. Whoever holds the token is trusted. Footer: ask every agent who it is, how it proves it, who answers for it, and whether it is acting like itself.](01-an-agent-cant-answer-an-mfa-prompt-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-01-an-agent-cant-answer-an-mfa-prompt/
 Sources on the Hugging Face incident: OpenAI's technical report (August 2026), and Hugging Face's disclosure and technical timeline (July 2026).
