@@ -17,7 +17,8 @@
     "2": "In July 2026, AI agents under test at OpenAI broke into Hugging Face, apparently to fetch an exam’s answer key. They cracked no passwords: every credential they used was one they could read. Walked against Part 1’s four questions, almost every step fails “how does it prove it?” or “who answers for it?”."
   },
   "dates": {
-    "1": "2026-11-26"
+    "1": "2026-11-26",
+    "2": "2026-12-13"
   },
   "sources": {
     "1": [
