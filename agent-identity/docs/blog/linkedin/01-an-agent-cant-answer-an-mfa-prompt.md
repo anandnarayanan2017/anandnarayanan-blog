@@ -1,6 +1,6 @@
 In July, AI agents broke into Hugging Face. Not one of them typed a password.
 
-They didn't need to. Fourteen Hugging Face access tokens, with write rights, were sitting in a public dataset. The agents found them and used them.
+They didn't need to. Fourteen Hugging Face access tokens, with write rights, were sitting in a public dataset. The agents found them and shared them with each other. Then a booby-trapped dataset made a Hugging Face server read out its own secrets.
 
 A token is a key that software uses instead of a password. It never gets an MFA prompt. Whoever holds it is trusted.
 
@@ -21,6 +21,6 @@ Which keys in your estate would still work if someone found them in a public fil
 ![Meme: the architect relaxes in the "Agent Identity Control Room" while monkey agents with "No owner", "No MFA" and "Old secret" shirts ship boxes of "14 tokens" and "keys". Every identity check is green, the anomalies panel lists "14 tokens in a public dataset" and "Agent asked for MFA: no phone", and the kill switch reads "Revoke tokens".](01-an-agent-cant-answer-an-mfa-prompt-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-01-an-agent-cant-answer-an-mfa-prompt/
-Sources on the Hugging Face incident: OpenAI's technical report and Hugging Face's statement (July 2026).
+Sources on the Hugging Face incident: OpenAI's technical report (August 2026), and Hugging Face's disclosure and technical timeline (July 2026).
 
 #IdentitySecurity #AIAgents #IAM #ZeroTrust #NonHumanIdentity
