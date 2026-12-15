@@ -44,4 +44,3 @@ Labels are inserted as plain text, never HTML.
 | Post | Labels | Image |
 |---|---|---|
 | Identity for AI Agents Part 1 | [`identity-01.json`](identity-01.json) | [`01-an-agent-cant-answer-an-mfa-prompt-meme.jpg`](../agent-identity/docs/blog/linkedin/01-an-agent-cant-answer-an-mfa-prompt-meme.jpg) |
-| Identity for AI Agents Part 2 | [`identity-02.json`](identity-02.json) | [`02-skynet-found-our-tokens-meme.jpg`](../agent-identity/docs/blog/linkedin/02-skynet-found-our-tokens-meme.jpg) |
