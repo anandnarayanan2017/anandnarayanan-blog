@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Render a meme from a labels file onto the factory picture.
 //
-//   node memes/render.mjs memes/identity-01.json <output.jpg|output.png>
+//   node memes/render.mjs memes/<labels>.json <output.jpg|output.png>
 //
 // Needs Playwright with Chromium (`npm i -g playwright && npx playwright install chromium`).
 // It is not a site dependency, so it isn't in package.json. Fonts load from Google Fonts.
