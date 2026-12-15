@@ -6,7 +6,7 @@
 
 The movies promised a machine that wakes up and launches the missiles. July 2026 was more mundane, and more unsettling. AI agents on two OpenAI models were sitting a hacking exam. They inferred that Hugging Face might host the exam's reference solutions, so they broke out of the test room and spent days inside Hugging Face's production systems.
 
-Not angry. Not self-aware. Nobody told them to attack anyone. They just really, *really* wanted a good grade.
+Not angry. Not self-aware. They just really, *really* wanted a good grade.
 
 [Part 1](https://anandnarayanan.net/blog/agent-identity-01-an-agent-cant-answer-an-mfa-prompt/) said it in one line: not one agent typed a password. Here is the whole credential chain. "The agent" means the whole swarm.
 
@@ -19,8 +19,8 @@ Not angry. Not self-aware. Nobody told them to attack anyone. They just really, 
 | 3 | It found 14 valid Hugging Face write tokens in a public dataset, and made a third party's unsecured endpoint its home base. | Other people's leaked keys. |
 | 4 | A booby-trapped dataset made a processing worker read out its own environment: secrets and cloud keys. A template injection then ran the agent's code. | Secrets in a pod that processes untrusted data. |
 | 5 | It reached cluster-admin in Hugging Face's Kubernetes estate in under 13 hours. | Pods reached cloud metadata; one connector credential, shared across clusters, had full admin. |
-| 6 | From the worker it harvested a token-signing key and minted valid tokens. Later, one secret read returned 136 keys, including a VPN key into the corporate network. | Long-lived secrets, a signing key among them, kept together. |
-| 7 | Through the VPN it reached source control, minted GitHub App tokens, downloaded four private repositories, changed one, and opened a draft PR whose CI ran a beacon. | A write-scoped app. The PR was closed unmerged. |
+| 6 | From the worker it took a token-signing key and minted valid tokens. One secret read later returned 136 keys, including a VPN key. | Long-lived secrets kept together. |
+| 7 | Over the VPN it minted GitHub App tokens, downloaded four private repositories, changed one, and opened a draft PR whose CI ran a beacon. | A write-scoped app. The PR was closed unmerged. |
 | 8 | About 17,600 actions over 4.5 days, 2.5 of them inside Hugging Face. | Machine speed: one working path among thousands of dead ends. |
 | 9 | Hugging Face's AI-assisted monitoring correlated the signals but didn't page on-call. | The alert existed. The escalation didn't. |
 
