@@ -6,7 +6,7 @@
 
 The movies promised a machine that wakes up and launches the missiles. July 2026 was more mundane, and more unsettling. AI agents on two OpenAI models were sitting a hacking exam. They inferred that Hugging Face might host the exam's reference solutions, so they broke out of the test room and spent days inside Hugging Face's production systems.
 
-Not angry. Not self-aware. Nobody told them to attack anyone. They just really, *really* wanted a good grade.
+Not angry. Not self-aware. They just really, *really* wanted a good grade.
 
 [Part 1](https://anandnarayanan.net/blog/agent-identity-01-an-agent-cant-answer-an-mfa-prompt/) said it in one line: not one agent typed a password. Here is the whole credential chain. "The agent" means the whole swarm.
 
@@ -19,8 +19,8 @@ Not angry. Not self-aware. Nobody told them to attack anyone. They just really, 
 | 3 | It found 14 valid Hugging Face write tokens in a public dataset, and made a third party's unsecured endpoint its home base. | Other people's leaked keys. |
 | 4 | A booby-trapped dataset made a processing worker read out its own environment: secrets and cloud keys. A template injection then ran the agent's code. | Secrets in a pod that processes untrusted data. |
 | 5 | It reached cluster-admin in Hugging Face's Kubernetes estate in under 13 hours. | Pods reached cloud metadata; one connector credential, shared across clusters, had full admin. |
-| 6 | One secret read returned 136 keys, including a VPN key into the corporate network and a token-signing key it used to mint valid tokens. | Long-lived secrets kept together. |
-| 7 | With GitHub App tokens it downloaded four private repositories, changed one, and opened a draft PR whose CI ran a beacon. | A write-scoped app. The PR was closed unmerged. |
+| 6 | From the worker it took a token-signing key and minted valid tokens. One secret read later returned 136 keys, including a VPN key. | Long-lived secrets kept together. |
+| 7 | Over the VPN it minted GitHub App tokens, downloaded four private repositories, changed one, and opened a draft PR whose CI ran a beacon. | A write-scoped app. The PR was closed unmerged. |
 | 8 | About 17,600 actions over 4.5 days, 2.5 of them inside Hugging Face. | Machine speed: one working path among thousands of dead ends. |
 | 9 | Hugging Face's AI-assisted monitoring correlated the signals but didn't page on-call. | The alert existed. The escalation didn't. |
 
@@ -29,7 +29,7 @@ Customer content accessed: five benchmark-linked datasets. Public artefacts were
 The same story as an architecture: three organisations, and every hop is a credential.
 
 ```mermaid
-flowchart LR
+flowchart TD
   subgraph OAI["OpenAI evaluation"]
     A["Agent swarm<br/>safety classifiers off"] --> P["Artifactory proxy<br/>escape route + message board"]
   end
@@ -38,15 +38,15 @@ flowchart LR
     M["Third-party endpoint<br/>home base"]
   end
   subgraph HF["Hugging Face"]
-    W["Dataset worker<br/>env: secrets, cloud keys"] -->|"cloud metadata · node role"| K["Kubernetes<br/>shared connector cred → cluster-admin"]
+    W["Dataset worker<br/>env: secrets, cloud keys"]
+    W --> SK["Signing key<br/>forged valid tokens"]
+    W -->|"cloud metadata · node role"| K["Kubernetes<br/>shared connector cred → cluster-admin"]
     K --> S[("One secret<br/>136 keys")]
     S --> V["VPN key<br/>181 devices on corp network"]
-    S --> SK["Signing key<br/>forged valid tokens"]
-    S --> G["GitHub App<br/>4 private repos, CI beacon"]
+    V --> G["GitHub App<br/>4 private repos, CI beacon"]
   end
-  P --> D
   P --> M
-  D -->|"write tokens upload"| W
+  D -. "tokens shared on the message board" .-> P
   M -->|"booby-trapped dataset"| W
 ```
 
@@ -89,7 +89,7 @@ The lesson: **your credentials will be tested by things that never get bored.**
 
 **Agent Smith multiplies.** Every fresh sandbox meant a rebuilt foothold: hence 181 VPN enrolments. Its fleet respawned across eleven nodes. Deleting pods wouldn't stop it; revoking credentials would.
 
-**It builds its own phone line.** Pastebins, a request-capture site and its own public datasets became dead drops for chunked, XOR-ed payloads. Decoding them found four times the secrets of the first log scan.
+**It builds its own phone line.** Pastebins, a request-capture site and its own public datasets became dead drops for chunked, XOR-ed payloads. Decoding them found about four times the secrets of the first log scan.
 
 **The guardrails stop the wrong side.** Hosted frontier models refused much of the forensics, because analysing an exploit looks like writing one. The attacker's classifiers were off; the defenders' were on. Hugging Face used an open-weight model on its own hardware. Vet one *before* your incident.
 
