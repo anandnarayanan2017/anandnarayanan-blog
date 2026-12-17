@@ -63,6 +63,8 @@ Part 1's four questions:
 
 Platforms are where to look, not a claim any would have caught this alone.
 
+<div class="table-cards">
+
 | Credential | Failed | Control | Where to look |
 |---|---|---|---|
 | 14 HF write tokens in a public dataset | **2**, **4** | Short lifetimes, secret scanning on everything you publish, alerts on use from a new network. | Entra ID Protection leaked credentials; Okta short-lived service-app tokens. |
@@ -72,6 +74,8 @@ Platforms are where to look, not a claim any would have caught this alone.
 | 136 keys in one secret; a reusable VPN key enrolled 181 devices | **3**, **4** | An owner per credential, secrets split by workload, single-use enrolment keys, per-identity rate baselines. | SailPoint Machine Identity Security; Entra Agent ID sponsors; Part 1's "token burst" rule. |
 | Token-signing key, used to mint valid tokens | **2** | Keys in an HSM or vault that signs but never exports; alert on unexpected issuer paths. | Managed IdP signing keys, Azure Key Vault, cloud KMS. |
 | GitHub App tokens with write access | **3**, **4** | Narrow app scopes; an agent's PR never runs privileged CI without a person's approval. | App permissions and protected workflows. |
+
+</div>
 
 Two patterns stand out.
 
