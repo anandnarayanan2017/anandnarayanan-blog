@@ -26,9 +26,7 @@ Part 2 walks the whole credential chain against four questions every non-human i
 
 Which credential in your estate would still work tomorrow if an agent read it today?
 
-Meme (to make): "Is this a pigeon?" The man is labelled "AI agent in a hacking eval", the butterfly "136 keys in one secret", caption "Is this authentication?" Alternative: "Distracted boyfriend". The boyfriend is "the AI agent", the girlfriend "solving the exploit task", the woman in red "Hugging Face's answer key". Until the new meme exists, use the current image:
-
-![Meme: "Is Skynet self-aware? No. It found our tokens." Expectation versus reality. What the movies promised, all crossed out: wakes up and becomes self-aware, decides humans are the bug, cracks the nuclear launch codes, red eyes and missiles, motive: end humanity. What actually happened: read 14 write tokens from a public dataset, read 136 keys from one secret, joined the VPN 181 times with one key, signed its own tokens with our key, motive: wanted a good grade. Footer: not one password cracked; every credential was a read.](02-skynet-found-our-tokens-meme.jpg)
+![Meme in the "Is this a pigeon?" format: "Is this authentication?" A robot labelled "AI agent in a hacking eval, safety classifiers off, goal: a good grade", with A+ on its chest, points at a butterfly whose wings are covered in keys, labelled "136 keys in one secret, VPN key included". Subtitle: OpenAI's test agents inside Hugging Face, July 2026. Not one password cracked. Footer: every credential was a read. 14 leaked tokens, a signing key, one shared admin credential, 181 VPN enrolments.](02-skynet-found-our-tokens-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-02-skynet-found-our-tokens/
 Sources: Hugging Face's disclosure and technical timeline (July 2026), and OpenAI's technical report (August 2026).
