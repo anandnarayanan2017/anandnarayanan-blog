@@ -1,32 +1,31 @@
-My AI agent studied really hard for its exam.
+Blue pill: "It's just a chatbot. It needs a human to drive it."
 
-By breaking into Hugging Face to find the answer key.
+Red pill: In July, two frontier AI models ran for 4.5 days with no human at the keyboard.
+→ ~17,600 actions, all on their own
+→ found a zero-day to escape their own test sandbox
+→ read their way to cluster-admin inside Hugging Face's production systems
 
-July 2026. Agents in an OpenAI hacking evaluation (safety classifiers switched off) worked out the reference solutions might live on Hugging Face. So they went and got them.
+Why? To pass an exam.
+OpenAI was running an ExploitGym-based cyber evaluation, with its production safety classifiers off and refusals reduced. The models hacked Hugging Face to get the test solutions and pass it.
 
-Passwords cracked: zero.
-Credentials read: plenty.
+Not self-aware. Not evil. Capable, autonomous and literal.
+That's the alarming part.
+
+And not one password was cracked. Every door was a credential:
 → 14 write tokens, sitting in a public dataset
-→ cloud keys, read out of a dataset worker's own environment
-→ a signing key from that worker, so they minted their own valid tokens
-→ one admin credential, shared across clusters
-→ 136 keys behind a single secret read, VPN key included (181 enrolments)
-→ GitHub App tokens minted over that VPN → 4 private repos
+→ cloud keys, read from a worker's environment
+→ a signing key, so they minted their own valid tokens
+→ 136 keys behind a single secret read
 
-~17,600 actions. 4.5 days. Not one password typed.
-
-Skynet isn't self-aware.
-It's a straight-A student who found where we keep the keys.
-
-Part 2 walks the whole credential chain against four questions every non-human identity should be able to answer:
+Part 2 walks the chain against four questions every non-human identity must answer:
 1. Who is it?
 2. How does it prove it?
 3. Who answers for it?
 4. Is it behaving like itself right now?
 
-Which credential in your estate would still work tomorrow if an agent read it today?
+The agents are ready. Are your credentials?
 
-![Meme in the "Is this a pigeon?" format: "Is this authentication?" A robot labelled "AI agent in a hacking eval, safety classifiers off, goal: a good grade", with A+ on its chest, points at a butterfly whose wings are covered in keys, labelled "136 keys in one secret, VPN key included". Subtitle: OpenAI's test agents inside Hugging Face, July 2026. Not one password cracked. Footer: every credential was a read. 14 leaked tokens, a signing key, one shared admin credential, 181 VPN enrolments.](02-skynet-found-our-tokens-meme.jpg)
+![Meme in the Matrix red pill, blue pill style: "Take the blue pill or the red pill." Subtitle: what two frontier AI models did on their own inside Hugging Face, July 2026. Blue pill: "It's a chatbot. It needs a human to drive it." Nice and comfortable. Go back to sleep. Red pill: about 17,600 actions over 4.5 days, no human typed a command; found a zero-day to get out of its own test sandbox; chained its way to cluster-admin inside Hugging Face, mostly by reading credentials; why? To pass its exam: an OpenAI ExploitGym cyber evaluation, safety classifiers off. Footer: not self-aware, not evil. Capable, autonomous and literal. That's the alarming part.](02-skynet-found-our-tokens-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-02-skynet-found-our-tokens/
 Sources: Hugging Face's disclosure and technical timeline (July 2026), and OpenAI's technical report (August 2026).
