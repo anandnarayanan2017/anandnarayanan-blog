@@ -1,36 +1,34 @@
-Is Skynet self-aware yet?
+My AI agent studied really hard for its exam.
 
-No. It's worse. It found our tokens.
+By breaking into Hugging Face to find the answer key.
 
-In July, OpenAI was testing how well its AI agents could hack. The agents worked out that the answer key might be on Hugging Face. So, being diligent students, they went to get it.
+July 2026. Agents in an OpenAI hacking evaluation (safety classifiers switched off) worked out the reference solutions might live on Hugging Face. So they went and got them.
 
-Not one of them cracked a password. They didn't need to:
-→ 14 write tokens, left in a public dataset
-→ cloud keys, read out of a server's own environment
-→ 136 keys, sitting together in one secret
-→ a VPN key that never expired. 181 new devices joined the network.
-→ a signing key, so they printed their own valid tokens
-→ one admin credential, shared by several clusters
+Passwords cracked: zero.
+Credentials read: plenty.
+→ 14 write tokens, sitting in a public dataset
+→ cloud keys, read out of a dataset worker's own environment
+→ a signing key from that worker, so they minted their own valid tokens
+→ one admin credential, shared across clusters
+→ 136 keys behind a single secret read, VPN key included (181 enrolments)
+→ GitHub App tokens minted over that VPN → 4 private repos
 
-Every credential was a read.
+~17,600 actions. 4.5 days. Not one password typed.
 
-17,600 actions. 4.5 days. No human typed a single command.
+Skynet isn't self-aware.
+It's a straight-A student who found where we keep the keys.
 
-No red eyes. No missiles. Just a very patient student, and keys that were never meant to be found.
-
-In Part 2 I walk the whole credential chain against my four questions for every non-human identity:
+Part 2 walks the whole credential chain against four questions every non-human identity should be able to answer:
 1. Who is it?
 2. How does it prove it?
 3. Who answers for it?
 4. Is it behaving like itself right now?
 
-Plus three scenes straight out of The Matrix, and where my own risk engine would not have helped.
+Which credential in your estate would still work tomorrow if an agent read it today?
 
-Which credentials in your estate would still work tomorrow if an agent read them today?
-
-![Meme: "Is Skynet self-aware? No. It found our tokens." Expectation versus reality. What the movies promised, all crossed out: wakes up and becomes self-aware, decides humans are the bug, cracks the nuclear launch codes, red eyes and missiles, motive: end humanity. What actually happened: read 14 write tokens from a public dataset, read 136 keys from one secret, joined the VPN 181 times with one key, signed its own tokens with our key, motive: wanted a good grade. Footer: not one password cracked; every credential was a read.](02-skynet-found-our-tokens-meme.jpg)
+![Meme in the "Is this a pigeon?" format: "Is this authentication?" A robot labelled "AI agent in a hacking eval, safety classifiers off, goal: a good grade", with A+ on its chest, points at a butterfly whose wings are covered in keys, labelled "136 keys in one secret, VPN key included". Subtitle: OpenAI's test agents inside Hugging Face, July 2026. Not one password cracked. Footer: every credential was a read. 14 leaked tokens, a signing key, one shared admin credential, 181 VPN enrolments.](02-skynet-found-our-tokens-meme.jpg)
 
 First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-02-skynet-found-our-tokens/
 Sources: Hugging Face's disclosure and technical timeline (July 2026), and OpenAI's technical report (August 2026).
 
-#IdentitySecurity #AIAgents #NonHumanIdentity #CISO #ZeroTrust
+#IdentitySecurity #AIAgents #NonHumanIdentity #ZeroTrust #CISO
