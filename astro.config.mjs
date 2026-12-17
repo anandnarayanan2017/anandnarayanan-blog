@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import rehypeMermaid from "rehype-mermaid";
+import rehypeTableLabels from "./src/plugins/rehype-table-labels.mjs";
 
 export default defineConfig({
   site: "https://anandnarayanan.net",
@@ -13,6 +14,6 @@ export default defineConfig({
     // <code class="language-mermaid"> block instead of highlighted markup.
     syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
     shikiConfig: { theme: "github-dark" },
-    rehypePlugins: [[rehypeMermaid, { strategy: "inline-svg" }]],
+    rehypePlugins: [[rehypeMermaid, { strategy: "inline-svg" }], rehypeTableLabels],
   },
 });
