@@ -1,0 +1,35 @@
+"We'd have seen the hack."
+
+You wouldn't. There wasn't one. It logged in.
+
+ARTEX is an AI pentest framework that criminal and state-aligned groups have used since at least August. The FBI and Microsoft have both warned about it. It rarely needs a new vulnerability:
+→ it searches GitHub for app secrets
+→ signs in to Azure as an app you already approved
+→ adds a credential of its own to that app
+→ some intrusions reached privileged access in under three hours
+
+In one case Microsoft describes, it took five minutes to go from a leaked secret to data leaving Key Vault.
+
+In your logs, that's your app, signing in with a valid secret. No MFA prompt, because apps don't get one.
+
+Part 3 of Identity for AI Agents walks the attack chain against four questions every non-human identity must answer:
+1. Who is it?
+2. How does it prove it?
+3. Who answers for it?
+4. Is it behaving like itself right now?
+
+Almost every step fails question 2 or 3: a secret someone could read, or an app nobody owns.
+
+And the speed changes containment. If disabling a compromised app waits for an owner nobody can name, the attacker's agent is the only one working at machine speed.
+
+Automate the urgent. Keep humans on the irreversible. Give every app an owner first.
+
+Which containment actions in your estate can run today without someone approving them?
+
+![Meme titled "It didn't hack us. It logged in." Subtitle: how an AI attack framework gets into a Microsoft cloud estate. Left: a robot in fake glasses and a moustache, wearing a "Hello, I'm PayrollSync" badge, holds up a sticky note reading "found on GitHub: client_secret". A security guard at a door marked "Your tenant, authorized apps only" says "Welcome back, PayrollSync!", with the note: valid secret, approved app, no MFA. Right, two lanes. The attacker's agent, at machine speed: finds an app secret on GitHub, signs in as an app you approved, adds a credential of its own, privileged access in under 3 hours, all ticked. Our containment, at human speed: alert raised, ticket opened, waiting for the app owner to approve, app owner unknown. Footer: automate the urgent, keep humans on the irreversible, and give every app an owner first.](03-it-didnt-hack-us-it-logged-in-meme.jpg)
+
+First comment: Read the full article → https://anandnarayanan.net/blog/agent-identity-03-it-didnt-hack-us-it-logged-in/
+The checklist for Entra and Microsoft 365, mapped to the four questions → https://github.com/anandnarayanan2017/anandnarayanan-blog/blob/main/agent-identity/docs/artex-mitigations.md
+Sources: FBI FLASH-20261113-001 and PSA I-120526-PSA; Microsoft's ARTEX and exposed-secrets posts (November 2026).
+
+#IdentitySecurity #AIAgents #NonHumanIdentity #EntraID #CISO
