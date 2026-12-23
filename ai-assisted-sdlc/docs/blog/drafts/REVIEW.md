@@ -1,6 +1,6 @@
-# AI-assisted SDLC series: publish readiness (updated 2026-11-24)
+# AI-assisted SDLC series: publish readiness (updated 2026-12-23)
 
-Parts 4 and 6–8 are ready to publish; Part 5 is a draft. Each has its post, its LinkedIn post, a hero image and an excerpt in
+Parts 6 and 7 are ready to publish; Parts 4 and 8 need the wording check below first; Part 5 is a draft. Each has its post, its LinkedIn post, a hero image and an excerpt in
 `series.json`. Nothing in `drafts/` reaches the site, because `scripts/sync-series.mjs` reads only `posts/`.
 
 A part's date in `series.json` is the day it went live, added on that day. Planned dates are not stored there:
@@ -13,11 +13,11 @@ the build fails on a date after today, so a part can never show a release that h
 | 1 | From ARM Assembly to AI | 2026-11-01 | Live |
 | 2 | A Prompt Is Not a Specification | 2026-11-09 | Live |
 | 3 | The Harness Around the Agent | 2026-11-24 | Live |
-| 4 | “Please Be Careful” Is Not a Permission Model | | Ready |
-| 5 | Threat-Modelling the Factory Before It Gets Tools | | Draft: needs the ATLAS check below |
+| 4 | “Please Be Careful” Is Not a Permission Model | | Hold: overstates three controls, see below |
+| 5 | Threat-Modelling the Factory Before It Gets Tools | | Draft: corrected 2026-12-23, needs a read-through |
 | 6 | When the AI Reviewer Says 9/10 and the Test Still Fails | | Ready |
 | 7 | Human Approval Is a Control, Not a Button | | Ready |
-| 8 | From Coding Agent to Engineering Factory | | Ready |
+| 8 | From Coding Agent to Engineering Factory | | Hold: one line repeats a Part 4 claim, see below |
 
 Parts 4–8 go out one at a time, in order, about every two weeks. Part 5 is backed by
 [`docs/threat-model.md`](../../threat-model.md), which is already public and is the link to use elsewhere (CV, talks)
@@ -53,9 +53,13 @@ day itself, not before.
 - [ ] Every external link still opens. These were not checked from the drafting environment: OWASP, Willison,
       Node.js, GitHub docs, arXiv, Fowler, EUR-Lex, and the 2026-10-28 GitHub changelog entry in Part 7.
 - [ ] Nothing links to or names the private harness repository.
-- [ ] **Part 5 only:** check every MITRE ATLAS technique ID and name in `docs/threat-model.md` section 6 against
-      atlas.mitre.org (names change, e.g. "ML" to "AI"), and re-map AC-04, AC-05, AC-13 and AC-14 if newer
-      agent-specific techniques fit better.
+- [ ] **Parts 4 and 8:** fix the harness or soften the text. Part 4 (and its LinkedIn post) says the tests are restored
+      from “a copy the agent never touches”; the stored contract is writable by the generator. It says the agent
+      can't edit its tests and that keys are only sent to the configured address; generated code can read the key
+      from its environment. Part 8, item 5, repeats the tests claim. See C-03, C-04 and C-11 in `docs/threat-model.md`.
+- [x] **Part 5 only:** MITRE ATLAS IDs and names checked on 2026-12-23 against release 2026.11 of MITRE's atlas-data
+      repository. T0057 is retired, T0010 renamed, T0105 and T0110.000 added. ATLAS updates monthly: re-check on the
+      day of publishing.
 - [x] **Part 5 only:** OWASP Agentic IDs (ASI01–ASI10) and LLM **2026** IDs checked against genai.owasp.org on
       2026-11-27; the model now uses the 2026 numbering, with the 2025 ID alongside. Re-check if a newer edition appears.
 - [ ] **Part 5 only:** when publishing, change the "Companion post" link at the top of `docs/threat-model.md` from
