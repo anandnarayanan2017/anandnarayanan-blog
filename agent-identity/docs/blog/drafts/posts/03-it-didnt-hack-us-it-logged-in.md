@@ -15,8 +15,8 @@ DRAFT, not published. Identity for AI Agents, Part 3. Before publishing:
    agents, DeepSeek Flash, the ConnectWise campaign) and to secondary sources (July
    publication and October removal, ARTEX PRO, 1,600 consoles, the 2,250 figure).
    Check those against the FLASH, the PSA and Ogun Security before publishing.
-2. Add a hero image, images/03-it-didnt-hack-us-it-logged-in-1.png (2400 x ~1250),
-   and put the ![...] line back above the subtitle, as in Parts 1 and 2.
+2. When moving to posts/, change the hero image path below from ../../images/ to
+   ../images/, as in Parts 1 and 2.
 3. Add part 3 to series.json: inShort, excerpts and sources (suggested text at the
    bottom of this comment). Add dates."3" only on the day it goes live.
 4. Move this file to posts/ and the LinkedIn post and meme to linkedin/; change the
@@ -35,6 +35,8 @@ Suggested series.json entries:
     need to know about ARTEX"; Microsoft "Threat actors use agentic AI tooling to find
     exposed secrets" (URLs in the companion doc).
 -->
+
+![It didn’t hack us. It logged in. ARTEX, the AI attack framework, November 2026: after the foothold, almost every step is a sign-in. Six steps, each tagged with the identity question it fails. 1, reconnaissance: app secrets on GitHub, public repositories searched for app secrets and AI API keys; Q2, a secret anyone can read. 2, initial access: signs in as your app, with leaked app credentials or a vendor’s multitenant app; Q2 and Q3, trusted but unowned. 3, persistence, highlighted: a credential of its own, added to an app you approved months ago, so in the logs it’s your app; Q2 and Q4, credential drift. 4, privilege: privileged in under 3 hours in several Storm-0940 intrusions, then roles, Kerberoasting and DCSync; Q1 and Q3, standing privilege. 5, collection: Key Vault in 5 minutes in one case, from a GitHub secret to Key Vault data, and storage and mail too; Q4, far beyond its normal. 6, containment: waiting for approval, because disabling the app needs an owner nobody can name; Q3, no owner, no automation. Fix: federated identity with no app secrets, an owner for every app, alert on new credentials, automate the reversible.](../../images/03-it-didnt-hack-us-it-logged-in-1.png)
 
 *An AI pentest framework is now an attack tool. Most of what it does with your estate is sign in.*
 
