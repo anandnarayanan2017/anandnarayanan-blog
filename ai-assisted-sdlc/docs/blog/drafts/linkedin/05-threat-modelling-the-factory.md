@@ -1,7 +1,7 @@
 My coding agent has no tools.
 It returns files. The harness decides what happens to them.
 
-That is a big part of why the controls in this series work. An agent that can only return text can't do much with a bad idea.
+That is a big part of what keeps it contained. An agent that can only return text can't do much with a bad idea.
 
 The next step for any "agentic SDLC" is tools: open a pull request, read CI logs, look at the ticket. In 2026 those arrive through MCP servers.
 
@@ -9,10 +9,12 @@ So before building the gateway that hands them out, I threat-modelled the whole 
 STRIDE per element. Each abuse case mapped to MITRE ATLAS and the OWASP LLM and Agentic Top 10s.
 
 Nine trust boundaries. Fifteen abuse cases. 31 controls:
-→ 16 built and tested
-→ 2 partly built
+→ 11 built
+→ 7 partly built
 → 11 planned, nearly all at the gateway
 → 2 open gaps, written down
+
+My first draft said 16 built. Then I ran the harness against its own claims, and five did less than their names said.
 
 Five decisions it forced before any gateway code:
 1. Rules decide what is blocked, not a model score.
