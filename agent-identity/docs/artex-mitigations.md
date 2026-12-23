@@ -183,7 +183,7 @@ guidance.
 - **Takeaway:** a short version for management.
 
 ### Red Tiger Security (6 December 2026) †
-- Notes that the FBI reports no attack on an OT network.
+- Notes that the FBI reports no attack on an operational technology (plant control) network.
 - Its view: revoking tokens, disabling vendor remote access and cutting the business-to-DMZ link can be
   automated. Isolating operator workstations or control segments needs operator approval.
 - **Takeaway:** agree plant boundaries with operations before an incident. This is a vendor's opinion, not FBI guidance.
