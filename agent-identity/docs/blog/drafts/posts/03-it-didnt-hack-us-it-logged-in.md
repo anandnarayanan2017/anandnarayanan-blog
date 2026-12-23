@@ -3,10 +3,18 @@
 <!--
 DRAFT, not published. Identity for AI Agents, Part 3. Before publishing:
 
-1. Check every date, count, actor name and error code against the primary sources:
-   FBI FLASH-20261113-001, FBI PSA I-120526-PSA and the two Microsoft posts. The
-   facts here come from the companion brief (../../../artex-mitigations.md); use the
-   narrower claim where sources differ.
+1. Fact check, 23 December 2026. Checked against the full text of both Microsoft
+   posts and against Microsoft Learn: the six actors, "less than three hours" (Storm-0940
+   intrusions), the five-minute Key Vault case, Kudu, DCSync, Kerberoasting, the six
+   hunting queries and their tables, the error codes and the "within an hour" query,
+   the mitigations (managed identities, CA for workload identities, PIM, consent,
+   basic publishing auth, WAF, automatic attack disruption) and log retention.
+   NOT yet checked, because ic3.gov and the secondary sites could not be reached from
+   the drafting session: everything attributed to the FBI (since August, automatic
+   containment with review afterward, accounts created seconds apart, "artex" in user
+   agents, DeepSeek Flash, the ConnectWise campaign) and to secondary sources (July
+   publication and October removal, ARTEX PRO, 1,600 consoles, the 2,250 figure).
+   Check those against the FLASH, the PSA and Ogun Security before publishing.
 2. Add a hero image, images/03-it-didnt-hack-us-it-logged-in-1.png (2400 x ~1250),
    and put the ![...] line back above the subtitle, as in Parts 1 and 2.
 3. Add part 3 to series.json: inShort, excerpts and sources (suggested text at the
@@ -21,7 +29,7 @@ Suggested series.json entries:
     to apps you already trust, and signs in. Almost every step fails one of Part 1's four
     questions, and the speed means containment can't wait for a human to approve it."
   "excerpts" "3": "ARTEX doesn't break in, it signs in: leaked app secrets, new credentials
-    on trusted OAuth apps, service principals nobody owns. The FBI and Microsoft advisories,
+    on apps you already trust, service principals nobody owns. The FBI and Microsoft advisories,
     walked against the four questions every non-human identity must answer."
   "sources" "3": FBI FLASH-20261113-001; FBI PSA I-120526-PSA; Microsoft "What defenders
     need to know about ARTEX"; Microsoft "Threat actors use agentic AI tooling to find
@@ -32,7 +40,7 @@ Suggested series.json entries:
 
 [Part 2](https://anandnarayanan.net/blog/agent-identity-02-skynet-found-our-tokens/) was an accident: AI agents under evaluation wanted a good grade, broke into Hugging Face, and opened almost every door with a credential they could read.
 
-This one isn't an accident. ARTEX is an AI-driven penetration testing framework, published on GitHub in July 2026 and removed in October. Copies, forks and a paid version still circulate, and the FBI says criminal and state-aligned actors have used it since at least August. Microsoft names six groups using it.
+This one isn't an accident. ARTEX is an AI-driven penetration testing framework, published on GitHub in July 2026 and removed in October. Copies, forks and a paid version still circulate, and the FBI says criminal and state-aligned actors have used it since at least August. Microsoft names six groups integrating it into their tooling, among them North Korean and Chinese state actors (Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon).
 
 Same pattern as Part 2, with one difference: someone now points it at you on purpose.
 
@@ -40,29 +48,29 @@ Same pattern as Part 2, with one difference: someone now points it at you on pur
 
 | | |
 |---|---|
-| **What it is** | An orchestrator that directs AI agents running standard command-line and pentest tools |
-| **The model** | None built in. It connects to an external or self-hosted LLM; the FBI mostly sees DeepSeek Flash models on attacker-run instances |
+| **What it is** | A Go backend that coordinates LLM agents; worker agents run a real shell and standard offensive tools. Microsoft calls it "primarily a web application penetration testing tool" |
+| **The model** | None built in. The operator can plug in "virtually any large language model"; the FBI mostly sees DeepSeek Flash models on attacker-run instances |
 | **Who uses it** | Criminal and state-aligned actors, since at least August 2026 |
 | **How many** | More than 1,600 internet-exposed consoles counted in early November |
 
-None of that is new technique. The FBI's and Microsoft's descriptions read like a standard pentest report: directory fuzzing, password spraying, web shells, Kerberoasting. What changes is speed, scale, and how little skill the operator needs.
+None of that is new technique. Microsoft's list reads like a standard pentest report: web path enumeration with gobuster and ffuf, password spraying, web shells, Kerberoasting, DCSync. What changes is speed, scale, and how little skill the operator needs.
 
 Two numbers matter more than the rest:
 
-- **Under three hours** from first targeting to privileged access, in some intrusions.
-- **Five minutes**, in one case Microsoft describes, from finding a leaked secret on GitHub to taking data out of Key Vault.
+- **Under three hours.** In several Storm-0940 intrusions Microsoft investigated, privileged access came less than three hours after initial targeting.
+- **Five minutes.** In at least one case, an agent went from scanning GitHub for secrets to taking data out of Azure Key Vault.
 
 ## The attack chain is an identity chain
 
-Strip out the web exploits and look at what's left:
+The web exploits usually get the foothold. Look at what comes after:
 
 | Stage | What ARTEX does | What it actually is |
 |---|---|---|
-| Reconnaissance | Searches GitHub for OAuth secrets | Reading credentials |
-| Initial access | Password spraying, leaked credentials, trusted third-party apps | Signing in |
-| Persistence | Adds new credentials to existing OAuth apps | Creating credentials on an identity you already trust |
-| Privilege and movement | Kerberoasting, DCSync, rapid cloud permission checks, Kudu/SCM abuse | Cracking, copying or testing credentials |
-| Collection | Bulk blob and mailbox reads | An identity reading far more than it ever has |
+| Reconnaissance | Searches public GitHub repositories for app secrets and AI API keys | Reading credentials |
+| Initial access | Password spraying, leaked app credentials, a vendor's multitenant app | Signing in |
+| Persistence | Adds application credentials to existing apps | Creating credentials on an identity you already trust |
+| Privilege and movement | Assigns privileged roles; Kerberoasting, DCSync, cloud permission mapping, commands through Kudu | Cracking, copying or testing credentials |
+| Collection | File downloads, mailbox items, Key Vault and storage | An identity reading far more than it ever has |
 
 Persistence is the part to stop on. ARTEX doesn't create a suspicious new account. It adds a secret to an app registration you approved months ago, with permissions you already granted. In the logs it's your app, signing in.
 
@@ -79,13 +87,13 @@ Part 1's four questions for every non-human identity:
 
 | What ARTEX uses | Failed | Control | Where to look |
 |---|---|---|---|
-| OAuth app secrets found on GitHub | **2** | Managed identities or federated credentials instead of secrets; secret scanning and push protection; revoke or rotate, because deleting the commit is not enough. | Entra workload identity federation; GitHub push protection. |
-| A new secret added to an existing OAuth app | **2**, **4** | Alert when an identity whose history is certificates or federation suddenly uses a client secret. | `AuditLogs`; Part 1's "credential drift" rule. |
-| Trusted third-party apps, including the ConnectWise campaign | **1**, **3** | Find them by application ID, not display name. Restrict app registration and user consent. Disable, don't delete, a compromised integration, so the evidence survives. | Entra enterprise apps; SailPoint certification of app access. |
-| Kerberoastable service accounts | **1**, **2** | No human-style passwords on service accounts; managed or group managed service accounts; one per workload. | Active Directory; Entra Connect hygiene. |
+| App secrets found on GitHub | **2** | Managed identities or federated credentials instead of secrets; secret scanning and push protection; revoke or rotate, because, as Microsoft puts it, "removing the original disclosure alone does not remediate the exposure". | Entra workload identity federation; GitHub push protection. |
+| A new secret added to an existing app | **2**, **4** | Alert when an identity whose history is certificates or federation suddenly uses a client secret. | `AuditLogs`; Part 1's "credential drift" rule. |
+| A vendor's multitenant app, used to reach its customers' tenants | **1**, **3** | Find vendor apps by application ID, not display name. Restrict user consent so users can't grant broad permissions to unverified apps. Disable, don't delete, a compromised integration, so the evidence survives. | Entra enterprise apps; SailPoint certification of app access. |
+| Kerberoastable service accounts | **1**, **2** | No human-set passwords on service accounts: group managed service accounts, which Defender for Identity recommends against Kerberoasting; one per workload. | Active Directory; Defender for Identity. |
 | DCSync and standing admin roles | **3** | Time-bound roles through PIM; no standing replication or Global Admin rights on anything automated. | Entra PIM; Defender for Identity. |
-| Kudu/SCM with basic publishing credentials | **2** | Disable basic publishing authentication; restrict SCM to trusted networks. | App Service configuration. |
-| Rapid permission checks and bulk reads | **4** | Each identity's own rate and resource baseline, not a global threshold. | `EntraIdSpnSignInEvents`; Part 1's "new resource" and "token burst" rules. |
+| Kudu, with publishing credentials | **2** | Disable basic authentication for App Service publishing (FTP and SCM); restrict the SCM site to trusted networks. | App Service configuration. |
+| Rapid permission mapping and bulk reads | **4** | Each identity's own rate and resource baseline, not a global threshold. Conditional Access for workload identities can block a service principal from unknown networks or on risk. | `EntraIdSpnSignInEvents`; Part 1's "new resource" and "token burst" rules. |
 
 </div>
 
@@ -93,12 +101,12 @@ Almost every row fails question 2 or question 3. A secret anyone can read, or a 
 
 ## The signals that are already identity rules
 
-The FBI and Microsoft list detection signals. Several of them are the per-identity rules from Part 1, under other names:
+Microsoft's posts include hunting queries, and the FBI lists behaviours. Several are the per-identity rules from Part 1, under other names:
 
-- **One IP signing in to several service principals, with mixed success and failure.** A spray against workloads. Each service principal has one normal network; one new IP touching many of them is the "new network" rule firing across identities at once.
-- **Errors AADSTS7000215 or AADSTS7000222, then a successful sign-in.** An invalid or expired client secret, followed by one that works. Someone is trying secrets until one fits. Treat it as urgent.
+- **One IP signing in to three or more service principals, with both successes and failures.** A spray against workloads. Each service principal has one normal network; one new IP touching many of them is the "new network" rule firing across identities at once.
+- **Errors AADSTS7000215 or AADSTS7000222, then a successful sign-in.** An invalid or expired client secret, followed by one that works. Microsoft: those codes mean "someone holds a credential for your app", and a failure followed by a success is urgent.
 - **The same identity adding credentials and assigning roles within an hour.** Persistence, then privilege. A real owner almost never does both in the same hour.
-- **Accounts created seconds apart, and found credentials used at once.** No human admin works at that speed, so speed itself is the signal.
+- **Accounts created seconds apart, and found credentials used at once** (the FBI's PSA). No human admin works at that speed, so speed itself is the signal.
 
 And one that isn't worth much: the string "artex" in user agents or file names. The FBI notes attackers also pose as authorized scanners. Finding it proves something; not finding it proves nothing.
 
@@ -110,7 +118,7 @@ The usual containment flow: an alert, a ticket, a triage queue, a request to dis
 
 Against three hours to privileged access, or five minutes from secret to Key Vault, that flow tells you what happened rather than stopping it.
 
-The FBI's recommendation is blunt: revoke compromised credentials and isolate systems automatically, with staff review afterward. That still leaves the question of which actions you trust a machine to take. This split is my suggestion, not FBI or Microsoft guidance:
+The FBI's recommendation is blunt: revoke compromised credentials and isolate systems automatically, with staff review afterward. Microsoft's list includes turning on automatic attack disruption in Defender. That still leaves the question of which actions you trust a machine to take. This split is my suggestion, not FBI or Microsoft guidance:
 
 | Tier | Actions |
 |---|---|
@@ -126,7 +134,7 @@ The FBI's other line is worth repeating to anyone building internal agents: requ
 
 Part 1's risk engine would have seen part of this, not most of it:
 
-- **It scores Entra sign-ins.** Web shells, Kudu abuse, database dumps and webhook.site uploads live in other logs.
+- **It scores Entra sign-ins.** Web shells, Kudu abuse, database dumps and webhook.site traffic live in other logs.
 - **It scores after the sign-in.** A leaked secret on GitHub is a question 2 failure long before any event reaches a scorer.
 - **On-premises AD is out of scope.** Kerberoasting and DCSync need Defender for Identity or equivalent, not a sign-in model.
 - **A score is not containment.** BLOCK in Part 1 means revoke tokens and disable the service principal. Unless that action runs automatically, a block decision is still waiting in someone's queue.
@@ -141,16 +149,16 @@ Part 1's risk engine would have seen part of this, not most of it:
 
 The companion document turns this into a five-stage plan for an Azure, Entra ID and Microsoft 365 estate: preserve evidence, check for compromise, harden identity, automate containment, validate. Each step is mapped to one of the four questions: [artex-mitigations.md](https://github.com/anandnarayanan2017/anandnarayanan-blog/blob/main/agent-identity/docs/artex-mitigations.md).
 
-Start with the step that costs nothing and is easiest to forget: find out how far back your Entra and Purview logs actually go. Entra commonly keeps sign-in and audit logs for 30 days unless you export them. If an intrusion started in October, that evidence may already be gone.
+Start with the step that costs nothing and is easiest to forget: find out how far back your Entra and Purview logs actually go. By default Entra keeps sign-in and audit logs for 30 days with P1 or P2, and 7 days on the free tier; Microsoft's advice is to send them to a Log Analytics workspace through diagnostic settings. If an intrusion started in October and nobody exported anything, that evidence is already gone.
 
 ## A few cautions
 
 - **Published IP addresses get reassigned.** Check them against your own telemetry before blocking. Agents switch addresses anyway.
 - **LLM API calls are not proof of compromise.** Baseline your approved AI tooling first.
-- **Attribution is thin.** The FBI blamed no government. Press claims of state involvement in the recent attacks on US banks rest on unnamed sources, and one widely quoted figure of about 2,250 counts attempted sign-ins, not breaches.
+- **Attribution needs care.** Microsoft names state actors using ARTEX; the FBI blamed no government. Press claims of state involvement in the recent attacks on US banks rest on unnamed sources, and one widely quoted figure of about 2,250 counts attempted sign-ins, not breaches.
 
 ARTEX didn't need a zero-day. It needed a secret on GitHub, an app nobody owned and an approval queue. Those are fixable this month.
 
 Which containment actions in your estate can run today without someone approving them? [Tell me on LinkedIn](https://linkedin.com/in/anandkn2012).
 
-*I'm an architect, not a threat intelligence analyst. Facts are from the FBI's FLASH and PSA and Microsoft's two posts; secondary sources are marked as such in the companion document. The containment tiers are my suggestion.*
+*I'm an architect, not a threat intelligence analyst. Facts are from Microsoft's two posts, the FBI's FLASH and PSA, and Microsoft Learn; secondary sources are marked as such in the companion document. The containment tiers are my suggestion.*

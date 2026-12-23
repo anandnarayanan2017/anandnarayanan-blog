@@ -2,13 +2,13 @@
 
 You wouldn't. There wasn't one. It logged in.
 
-ARTEX is an AI pentest framework that criminal and state-aligned groups have used since at least August. The FBI and Microsoft have both warned about it. It rarely needs a new vulnerability:
+ARTEX is an AI pentest framework. Microsoft names six threat groups using it, state-backed ones among them, and the FBI has warned about it too. After the first foothold, it rarely needs a new vulnerability:
 → it searches GitHub for app secrets
 → signs in to Azure as an app you already approved
 → adds a credential of its own to that app
-→ some intrusions reached privileged access in under three hours
+→ in several intrusions Microsoft investigated, privileged access came in under three hours
 
-In one case Microsoft describes, it took five minutes to go from a leaked secret to data leaving Key Vault.
+In one case Microsoft describes, an agent went from scanning GitHub for secrets to taking data out of Azure Key Vault in five minutes.
 
 In your logs, that's your app, signing in with a valid secret. No MFA prompt, because apps don't get one.
 
